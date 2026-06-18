@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Go/No-Go Decision Support</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">EVS Decision Support</p>
+        <h1>Go / No-Go Decision Support App</h1>
+        <p class="subtext">Evaluate projects with transparent business rules, financial metrics, and explainable outcomes.</p>
+      </div>
+      <div class="hero-badge">Leadership-ready • Explainable • Fast</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Project Input</h2>
+        <form id="projectForm">
+          <div class="field-grid">
+            <div class="field full-width">
+              <label for="project_name">Project Name</label>
+              <input id="project_name" name="project_name" type="text" placeholder="e.g., Alpha Expansion" required />
+            </div>
+
+            <div class="field">
+              <label for="project_type">Project Type</label>
+              <select id="project_type" name="project_type" required>
+                <option value="service">Service</option>
+                <option value="product">Product</option>
+                <option value="platform">Platform</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="duration_years">Duration (Years)</label>
+              <input id="duration_years" name="duration_years" type="number" min="1" step="1" value="3" />
+            </div>
+
+            <div class="field">
+              <label for="expected_cost">Estimated Cost</label>
+              <input id="expected_cost" name="expected_cost" type="number" min="0" step="0.01" placeholder="500000" required />
+            </div>
+
+            <div class="field">
+              <label for="expected_revenue">Estimated Revenue / Benefit</label>
+              <input id="expected_revenue" name="expected_revenue" type="number" min="0" step="0.01" placeholder="700000" required />
+            </div>
+
+            <div class="field">
+              <label for="strategic_alignment">Strategic Alignment</label>
+              <select id="strategic_alignment" name="strategic_alignment">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="risk_level">Risk Level</label>
+              <select id="risk_level" name="risk_level">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="is_strategic_override">Strategic Override</label>
+              <select id="is_strategic_override" name="is_strategic_override">
+                <option value="false" selected>No</option>
+                <option value="true">Yes</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="capacity_ok">Resources Available</label>
+              <select id="capacity_ok" name="capacity_ok">
+                <option value="true" selected>Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submitBtn">Evaluate Project</button>
+            <button type="button" id="sampleBtn" class="secondary">Load Sample</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card">
+        <h2>Decision Output</h2>
+        <div id="result" class="result-panel hidden">
+          <div class="decision-banner" id="decisionBanner">—</div>
+          <div class="decision-summary" id="summary">Fill in project details and click Evaluate Project.</div>
+
+          <div class="metrics-wrap">
+            <div class="metric"><span>ROI</span><strong id="metricROI">—</strong></div>
+            <div class="metric"><span>NPV</span><strong id="metricNPV">—</strong></div>
+            <div class="metric"><span>Payback</span><strong id="metricPayback">—</strong></div>
+            <div class="metric"><span>Margin</span><strong id="metricMargin">—</strong></div>
+          </div>
+
+          <div class="decision-explanation">
+            <h3>Explanation</h3>
+            <ul id="explanationList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
